@@ -1,6 +1,55 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "terra"
+version = "0.0.2"
+description = "Country recommendation streamlit app"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Benjamin Gravell", email = "bjgravell@gmail.com" }]
+requires-python = "~=3.13.0"
+dependencies = [
+    "requests",
+    "numpy",
+    "scipy",
+    "pandas",
+    "scikit-learn",
+    "hdbscan",
+    "umap-learn",
+    "matplotlib",
+    "cmocean",
+    "seaborn",
+    "bokeh",
+    "plotly",
+    "streamlit",
+    "streamlit-globe",
+    "streamlit-extras",
+]
+
+[dependency-groups]
+dev = [
+    "ipython",
+    "pre-commit",
+    "black",
+    "pytest",
+    "ruff",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["terra*"]
+
+[tool.setuptools.package-data]
+terra = ["assets/*", "data/*", "help/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
 [tool.black]
 line-length = 120
-target-version = ['py311']
+target-version = ['py313']
 include = '\.pyi?$'
 exclude = '''
 /(
@@ -13,15 +62,11 @@ exclude = '''
     | buck-out
     | build
     | dist
-
-    # The following are specific to Black, we don't want those.
     | blib2to3
     | tests/data
 )/
 '''
-# preview is needed for long line string wrapping
 preview = true
 
 [tool.ruff]
-# Allow lines to be as long as 120 characters.
 line-length = 120
