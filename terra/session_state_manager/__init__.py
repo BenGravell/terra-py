@@ -26,21 +26,11 @@ def get_(key):
 
 def get_app_options_from_query_params():
     """Get app options from URL query parameters."""
-    query_params = st.experimental_get_query_params()
+    query_params = st.query_params
     app_options = ao.AppOptions()
     for field in dataclasses.fields(app_options):
         if field.name in query_params:
-            query_param_val = query_params[field.name]
-
-            # This takes care of extracting singleton lists
-            # (required due to experimental_get_query_params implementation)
-            if len(query_param_val) == 1:
-                query_param_val = query_param_val[0]
-
-            # This takes care of converting from string to the proper data type for the field
-            query_param_val = field.type(query_param_val)
-
-            # Finally, overwrite the field in app_options with the query_param_val
+            query_param_val = field.type(query_params[field.name])
             setattr(app_options, field.name, query_param_val)
 
     return app_options
@@ -48,7 +38,7 @@ def get_app_options_from_query_params():
 
 def set_query_params_from_app_options(app_options: ao.AppOptions):
     """Set the query params with all the app_options."""
-    st.experimental_set_query_params(**dataclasses.asdict(app_options))
+    st.query_params.update(dataclasses.asdict(app_options))
 
 
 def set_app_options(app_options: ao.AppOptions):

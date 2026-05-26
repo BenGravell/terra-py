@@ -41,4 +41,4 @@ class PairPlotsSection(UISection):
                 )
                 fig.update_traces(diagonal_visible=False, showupperhalf=False)
 
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")

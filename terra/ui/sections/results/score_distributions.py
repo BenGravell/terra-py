@@ -84,7 +84,7 @@ class ScoreDistributionsByFieldsSection(UISection):
                         annotation_font_color="orange",
                     )
                 fig.update_layout(showlegend=True)
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
 
 
 class ScoreDistributionsSection(UISection):

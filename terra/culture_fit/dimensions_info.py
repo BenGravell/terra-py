@@ -1,4 +1,4 @@
-import pkg_resources
+from terra.resource_utils import get_data_file_path
 
 
 DIMENSIONS = ["pdi", "idv", "mas", "uai", "lto", "ind"]
@@ -51,10 +51,10 @@ DIMENSIONS_INFO = {
 for dimension in DIMENSIONS:
     DIMENSIONS_INFO[dimension]["abbreviation"] = dimension.upper()
 
-# TODO move this to data_handling.loader and use resource_utils.get_data_file_path
+# TODO move this to data_handling.loader
 # Add long descriptions programmatically by reading in text files
 for dimension in DIMENSIONS:
-    path = pkg_resources.resource_filename("terra", f"data/culture_dimension_descriptions/{dimension}.txt")
+    path = get_data_file_path(f"culture_dimension_descriptions/{dimension}.txt")
     with open(path) as f:
         description_text = f.read()
 

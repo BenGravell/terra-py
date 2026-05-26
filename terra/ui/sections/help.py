@@ -41,7 +41,7 @@ class CultureFitSection(UISection):
 
 class HappyPlanetSection(UISection):
     def run(self) -> None:
-        st.components.v1.iframe("https://happyplanetindex.org/", height=600, scrolling=True)
+        st.iframe("https://happyplanetindex.org/", height=600)
         open_and_markdown_in_streamlit_help("happy_planet_help.md")
 
 
@@ -54,10 +54,9 @@ class SocialProgressSection(UISection):
             "As an alternative, the [Harvard Business School Institute for Strategy and Competitiveness"
             " page](https://www.isc.hbs.edu/research-areas/Pages/social-progress-index.aspx) is embedded here."
         )
-        st.components.v1.iframe(
+        st.iframe(
             "https://www.isc.hbs.edu/research-areas/Pages/social-progress-index.aspx",
             height=600,
-            scrolling=True,
         )
         open_and_markdown_in_streamlit_help("social_progress_help.md")
 
@@ -74,10 +73,9 @@ class HumanFreedomSection(UISection):
             " indices](https://en.wikipedia.org/wiki/List_of_freedom_indices#Prominent_indices), which references the"
             " Human Freedom Index, is embedded here."
         )
-        st.components.v1.iframe(
+        st.iframe(
             "https://en.wikipedia.org/wiki/List_of_freedom_indices#Prominent_indices",
             height=600,
-            scrolling=True,
         )
         open_and_markdown_in_streamlit_help("human_freedom_help.md")
 
@@ -89,25 +87,22 @@ class LanguagePrevalenceSection(UISection):
 
 class ClimateSection(UISection):
     def run(self) -> None:
-        st.components.v1.iframe(
+        st.iframe(
             "https://education.nationalgeographic.org/resource/all-about-climate/",
             height=600,
-            scrolling=True,
         )
         open_and_markdown_in_streamlit_help("climate_help.md")
 
 
 class GeographySection(UISection):
     def run(self) -> None:
-        st.components.v1.iframe(
+        st.iframe(
             "https://www.nationalgeographic.org/education/what-is-geography/",
             height=600,
-            scrolling=True,
         )
-        st.components.v1.iframe(
+        st.iframe(
             "https://education.nationalgeographic.org/resource/Continent/",
             height=600,
-            scrolling=True,
         )
         open_and_markdown_in_streamlit_help("geography_help.md")
 
@@ -147,12 +142,12 @@ class HelpSection(UISection):
                     icon="📈",
                 ),
                 ExpanderWrappedUISection(
-                    child=TutorialSection(),
+                    child=HumanFreedomSection(),
                     name="Human Freedom",
                     icon="🎊",
                 ),
                 ExpanderWrappedUISection(
-                    child=TutorialSection(),
+                    child=LanguagePrevalenceSection(),
                     name="Language Prevalence",
                     icon="💬",
                 ),

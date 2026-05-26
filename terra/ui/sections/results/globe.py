@@ -1,6 +1,7 @@
 import dataclasses
 from typing import TypeAlias
 
+import cmocean  # noqa: F401 — registers cmo.* colormaps with matplotlib
 import pandas as pd
 import matplotlib
 from matplotlib.colors import rgb2hex
@@ -44,7 +45,7 @@ def get_data_for_globe(df, field, cmap) -> GlobeData:
     field_max = gdf[field].max()
     pointsData = []
     labelsData = []
-    globe_colormap = matplotlib.cm.get_cmap(f"cmo.{cmap}")
+    globe_colormap = matplotlib.colormaps[f"cmo.{cmap}"]
 
     for idx, row in gdf.iterrows():
         # Extract

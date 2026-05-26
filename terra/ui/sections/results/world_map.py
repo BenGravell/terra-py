@@ -96,4 +96,4 @@ class WorldMapSection(UISection):
         fig.update_geos(projection_type=world_map_projection_type)
         fig.update_geos(lataxis_showgrid=True, lonaxis_showgrid=True)
         fig.update_layout(geo_bgcolor=streamlit_config.STREAMLIT_CONFIG["theme"]["backgroundColor"])
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")

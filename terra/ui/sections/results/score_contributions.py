@@ -61,7 +61,7 @@ class ScoreContributionsByFieldsSection(UISection):
                     text=f"{pct_fmt(row[self.aggregation_field])}",
                     font={"size": 12},
                 )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
 
 class ScoreContributionsOptionsSection(UISection):

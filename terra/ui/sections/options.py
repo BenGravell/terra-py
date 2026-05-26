@@ -91,7 +91,7 @@ def score_strip_plot(df, dimension, xmin, xmax):
         height=200,
     )
     fig.update_layout(margin=dict(l=0, r=0, b=0, t=0))
-    st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
+    st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
 
 
 class CultureFitPreferencesSection(UISection):
@@ -145,7 +145,7 @@ class QualityOfLifePreferencesSection(UISection):
             options=UNIT_INTERVAL_5PT_RANGE_LIST,
             key="hp_score_weight",
             label_visibility="collapsed",
-            format_func=lambda x: round(100 * x),
+            format_func=lambda x: str(round(100 * x)),
         )
 
         slider_str = "Social Progress Score Weight"
@@ -160,7 +160,7 @@ class QualityOfLifePreferencesSection(UISection):
             options=UNIT_INTERVAL_5PT_RANGE_LIST,
             key="sp_score_weight",
             label_visibility="collapsed",
-            format_func=lambda x: round(100 * x),
+            format_func=lambda x: str(round(100 * x)),
         )
 
         slider_str = "Human Freedom Score Weight"
@@ -175,7 +175,7 @@ class QualityOfLifePreferencesSection(UISection):
             options=UNIT_INTERVAL_5PT_RANGE_LIST,
             key="hf_score_weight",
             label_visibility="collapsed",
-            format_func=lambda x: round(100 * x),
+            format_func=lambda x: str(round(100 * x)),
         )
 
 
@@ -199,7 +199,7 @@ class OverallPreferencesSection(UISection):
             options=UNIT_INTERVAL_5PT_RANGE_LIST,
             key="cf_score_weight",
             label_visibility="collapsed",
-            format_func=lambda x: round(100 * x),
+            format_func=lambda x: str(round(100 * x)),
         )
 
         slider_str = "Quality-of-Life Score Weight"
@@ -211,7 +211,7 @@ class OverallPreferencesSection(UISection):
             options=UNIT_INTERVAL_5PT_RANGE_LIST,
             key="ql_score_weight",
             label_visibility="collapsed",
-            format_func=lambda x: round(100 * x),
+            format_func=lambda x: str(round(100 * x)),
         )
 
 
@@ -309,7 +309,7 @@ class OverallFiltersSection(UISection):
 
 class LanguageFiltersSection(UISection):
     def run(self, app_options) -> None:
-        slider_str = ":speaking_head_in_silhouette: English Speaking Ratio Min"
+        slider_str = "🗣️ English Speaking Ratio Min"
         caption_str = "*What is the minimum proportion of English speakers you are willing to consider?*"
         st.write(slider_str)
         st.caption(caption_str, help=english_speaking_ratio_help)
@@ -331,7 +331,6 @@ class ClimateFiltersSection(UISection):
             slider_str,
             -10,
             30,
-            (-10, 30),
             format="%d°C",
             key="average_temperature_celsius_range",
             label_visibility="collapsed",
@@ -346,7 +345,6 @@ class ClimateFiltersSection(UISection):
             slider_str,
             3.0,
             10.0,
-            (3.0, 10.0),
             step=0.1,
             format="%.1f hours/day",
             key="average_sunshine_hours_per_day_range",
@@ -364,6 +362,7 @@ class GeographyFiltersSection(UISection):
         app_options.continents = st.multiselect(
             slider_str,
             options=ao.CONTINENT_OPTIONS,
+            default=ao.CONTINENT_OPTIONS,
             key="continents",
             label_visibility="collapsed",
         )
@@ -478,7 +477,7 @@ class OptionsModifiersSection(UISection):
             country_with_emoji_dict = (
                 DATA.merged_df[["country", "country_with_emoji"]].set_index("country").to_dict()["country_with_emoji"]
             )
-            return country_with_emoji_dict.get(country)
+            return country_with_emoji_dict.get(country, country)
 
         st.selectbox(
             "Reference Country",
@@ -492,13 +491,13 @@ class OptionsModifiersSection(UISection):
             st.button(
                 "Set :blue[**Culture Fit Preferences**] to Reference Country",
                 on_click=culture_fit_reference_callback,
-                use_container_width=True,
+                width="stretch",
             )
         with cols[1]:
             st.button(
                 "Set :blue[**Quality-of-Life Filters**] to Reference Country",
                 on_click=quality_of_life_reference_callback,
-                use_container_width=True,
+                width="stretch",
             )
 
         st.divider()

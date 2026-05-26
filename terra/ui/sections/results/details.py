@@ -14,7 +14,7 @@ class WorldFactbookSection(UISection):
     def run(self, selected_country):
         cia_world_factbook_url = get_world_factbook_url(selected_country)
         st.link_button("Open in new tab", cia_world_factbook_url)
-        st.components.v1.iframe(cia_world_factbook_url, height=600, scrolling=True)
+        st.iframe(cia_world_factbook_url, height=600)
 
 
 class GoogleMapsSection(UISection):

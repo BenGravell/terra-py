@@ -103,7 +103,7 @@ def generate_radar_plot(
     )
 
     # Create a color palette:
-    my_palette = plt.cm.get_cmap(RADAR_PLOTS_COLOR_MAP, RADAR_PLOTS_COLOR_MAP_N)
+    my_palette = plt.colormaps[RADAR_PLOTS_COLOR_MAP].resampled(RADAR_PLOTS_COLOR_MAP_N)
 
     # Loop to plot
     for idx, country in enumerate(dimensions.columns):

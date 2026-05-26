@@ -164,28 +164,28 @@ class FieldOptionsSection(UISection):
         with cols[0]:
             st.button(
                 "Set Fields to All",
-                use_container_width=True,
+                width="stretch",
                 on_click=set_dr_fields_callback,
                 args=[flb.numeric_plottable_fields],
             )
         with cols[1]:
             st.button(
                 "Set Fields to Culture Dimensions",
-                use_container_width=True,
+                width="stretch",
                 on_click=set_dr_fields_callback,
                 args=[flb.culture_fields],
             )
         with cols[2]:
             st.button(
                 "Set Fields to Quality-of-Life Dimensions",
-                use_container_width=True,
+                width="stretch",
                 on_click=set_dr_fields_callback,
                 args=[flb.quality_of_life_fields],
             )
         with cols[3]:
             st.button(
                 "Set Fields to Climate Dimensions",
-                use_container_width=True,
+                width="stretch",
                 on_click=set_dr_fields_callback,
                 args=[flb.climate_fields],
             )
@@ -531,7 +531,7 @@ class DimensionalityReductionClusteringSection(UISection):
                 fig = px.scatter(df_for_dr_plot, **scatter_kwargs)
                 if options.clustering_plot_options.clusterer_plot_options.show_country_text:
                     fig.update_traces(textposition="top center")
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
 
         elif options.clustering_options.clustering_method_name == "Hierarchical":
             distfun = partial(distance.pdist, metric=options.clustering_options.clusterer_options.distance_metric)
@@ -552,7 +552,7 @@ class DimensionalityReductionClusteringSection(UISection):
             )
 
             with plot_container:
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
 
 
 if __name__ == "__main__":

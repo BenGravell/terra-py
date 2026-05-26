@@ -1,9 +1,11 @@
-import pkg_resources
+from pathlib import Path
 from functools import partial
+
+_PACKAGE_DIR = Path(__file__).parent
 
 
 def get_pkg_resource_file_path(filename: str, prefix: str):
-    return pkg_resources.resource_filename("terra", f"{prefix}/{filename}")
+    return str(_PACKAGE_DIR / prefix / filename)
 
 
 get_data_file_path = partial(get_pkg_resource_file_path, prefix="data")
