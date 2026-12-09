@@ -1,7 +1,6 @@
 from terra import app_config
 from terra.ui.sections import LabeledContainerWrappedUISection, SequentialLabeledContainerWrappedUISection
 from terra.ui.sections.welcome import WelcomeSection
-from terra.ui.sections.share import ShareSection
 from terra.ui.sections.help import HelpSection
 from terra.ui.sections.options import OptionsSection
 from terra.ui.sections.results import ResultsSection
@@ -25,11 +24,6 @@ def run_ui():
                 name="Results",
                 icon="📈",
                 child=ResultsSection(),
-            ),
-            LabeledContainerWrappedUISection(
-                name="Share",
-                icon="🔗",
-                child=ShareSection(),
             ),
             LabeledContainerWrappedUISection(
                 name="Help",
